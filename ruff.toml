@@ -1,0 +1,17 @@
+[lint]
+select = ["ALL"]
+ignore = [
+    "CPY001", # Brak nagłówka z prawami autorskimi
+    "COM812", # Konflikt z formatterem Ruff
+    "D203",   # Konflikt z D211 (pusta linia przed klasą)
+    "D213",   # Konflikt z D212 (wieloliniowy docstring)
+    "T201",   # Dozwolone użycie print() w skryptach demo/CLI
+    "PLR2004", # Zbyt restrykcyjne wykrywanie "magicznych liczb"
+]
+
+[lint.per-file-ignores]
+"tests/**/*.py" = [
+    "S101", # assert jest standardem w pytest
+    "ANN",  # brak wymogu adnotacji typów w testach
+    "D",    # brak wymogu docstringów w testach
+]
